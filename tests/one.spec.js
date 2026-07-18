@@ -4,7 +4,7 @@ test.describe("suits",()=>
 {
 
 
-test("homepaege", async({page})=>
+test("homepagesuite", async({page})=>
 {
     await page.goto('https://demoblaze.com/index.html');
     const pageTitle=page.title();
@@ -14,7 +14,7 @@ test("homepaege", async({page})=>
     page.close;
 })
 
-test("homepaegesuit", async({page})=>
+test("homepaegesuit1", async({page})=>
 {
     await page.goto('https://demoblaze.com/index.html');
     const pageTitle=page.title();
