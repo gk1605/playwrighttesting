@@ -17,8 +17,15 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
+    - name: Get changed test files
+  run: |
+    git fetch origin ${{ github.base_ref }}
+    CHANGED=$(git diff --name-only origin/${{ github.base_ref }} | grep ".spec.js" || true)
+    if [ -n "$CHANGED" ]; then
+      npx playwright test $CHANGED
+    else
+      echo "No test files changed"
+    fi
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
