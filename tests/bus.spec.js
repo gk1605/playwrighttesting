@@ -21,7 +21,7 @@ test('test1', async ({ page }) => {
         break;
     }
   }*/
-  await page.waitForTimeout(5000);
+  await page.waitForTimeout(6000);
 
 
 
