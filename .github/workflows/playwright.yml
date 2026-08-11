@@ -55,7 +55,10 @@ jobs:
           else
             npx playwright install
           fi
-        shell: bash   # force bash for cross-platform compatibility
+        shell: bash
+
+      - name: Install Allure CLI
+        run: npm install -g allure-commandline --save-dev
 
       - name: Get changed test files
         if: ${{ github.event_name == 'pull_request' || inputs.test_selection == 'changed' }}
@@ -81,10 +84,10 @@ jobs:
             TEST_FILES=$(cat changed-tests.txt)
             echo "Running changed tests:"
             echo "$TEST_FILES"
-            npx playwright test $TEST_FILES --reporter=html
+            npx playwright test $TEST_FILES --reporter=line,allure-playwright
           else
             echo "No test files changed. Running full suite as fallback..."
-            npx playwright test --reporter=html
+            npx playwright test --reporter=line,allure-playwright
           fi
 
       - name: Run all Playwright tests
@@ -92,7 +95,7 @@ jobs:
         shell: bash
         run: |
           echo "Running all Playwright tests..."
-          npx playwright test --reporter=html
+          npx playwright test --reporter=line,allure-playwright
 
       - name: Run custom Playwright tests
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_selection == 'custom' }}
@@ -105,12 +108,17 @@ jobs:
 
           echo "Running custom Playwright tests:"
           echo "${{ inputs.test_files }}"
-          npx playwright test ${{ inputs.test_files }} --reporter=html
+          npx playwright test ${{ inputs.test_files }} --reporter=line,allure-playwright
 
-      - name: Upload Playwright report
+      - name: Generate Allure Report
+        if: ${{ !cancelled() }}
+        run: |
+          allure generate --clean ./allure-results -o ./allure-report
+
+      - name: Upload Allure report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ matrix.os }}
-          path: playwright-report/
+          name: allure-report-${{ matrix.os }}
+          path: allure-report/
           retention-days: 30
