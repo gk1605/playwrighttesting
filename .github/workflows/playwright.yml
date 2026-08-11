@@ -55,6 +55,7 @@ jobs:
           else
             npx playwright install
           fi
+        shell: bash   # force bash for cross-platform compatibility
 
       - name: Get changed test files
         if: ${{ github.event_name == 'pull_request' || inputs.test_selection == 'changed' }}
