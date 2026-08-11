@@ -2,8 +2,6 @@ const {test,expect} = require ('playwright/test');
 
 test.describe("suits",()=>
 {
-
-
 test("homepage", async({page})=>
 {
     await page.goto('https://demoblaze.com/index.html');
